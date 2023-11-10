@@ -1,10 +1,9 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Data
 {
     [System.Serializable]
-    public class Ball : SpatialObject
+    public class Ball : VisualObject
     {
         public int Id;
         public int Timestamp;
@@ -12,5 +11,7 @@ namespace Data
         public int TeamSide;
         public int JerseyNumber;
         public TrackableBallContext TrackableBallContext;
+        
+        public override PrimitiveType GetVisual() => PrimitiveType.Sphere;
     }
 }

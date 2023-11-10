@@ -14,9 +14,14 @@ public class JSONReader : MonoBehaviour
         if (File.Exists(FilePath))
         {
             string[] lines = File.ReadAllLines(FilePath);
-            List<Frame> frames = lines.Select(t => JsonUtility.FromJson<Frame>(t)).ToList();
+            List<Frame> frames = lines.Select(JsonUtility.FromJson<Frame>).ToList();
+
+            for (int i = 0; i < frames.Count; i++)
+            {
+                Debug.Log($"{frames[i].FrameCount}");
+            }
             
-            Debug.LogError($"Data deserialized successfully! ({frames.Count} frames imported)");
+            Debug.Log($"Data deserialized successfully! ({frames.Count} frames imported)");
         }
         else
         {

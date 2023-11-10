@@ -1,7 +1,9 @@
-﻿namespace Data
+﻿using UnityEngine;
+
+namespace Data
 {
     [System.Serializable]
-    public class Person : SpatialObject
+    public class Person : VisualObject
     {
         public int Id;
         public int Timestamp;
@@ -10,5 +12,7 @@
         public int JerseyNumber;
         public AnimationContext AnimationContext;
         public PersonContext PersonContext;
+        
+        public override PrimitiveType GetVisual() => PrimitiveType.Capsule;
     }
 }
