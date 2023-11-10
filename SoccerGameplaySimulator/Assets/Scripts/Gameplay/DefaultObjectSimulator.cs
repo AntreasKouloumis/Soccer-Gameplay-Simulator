@@ -1,10 +1,11 @@
 ﻿using Data;
 using UnityEngine;
 
-namespace Sequence
+namespace Gameplay
 {
-    public class ObjectSimulator : MonoBehaviour
+    public class DefaultObjectSimulator : IObjectSimulator
     {
+        // function for spawning, need one for moving
         public GameObject SimulateObject(VisualObject visualObject)
         {
             GameObject simulatedObject = GameObject.CreatePrimitive(visualObject.GetVisual());

@@ -1,6 +1,8 @@
-﻿namespace Data
+﻿using System;
+
+namespace Data
 {
-    [System.Serializable]
+    [Serializable]
     public class MatchScoreContext
     {
         public int HomeScore;

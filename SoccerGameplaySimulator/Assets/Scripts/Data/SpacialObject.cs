@@ -1,8 +1,9 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace Data
 {
-    [System.Serializable]
+    [Serializable]
     public class SpatialObject
     {
         public float[] Position;
