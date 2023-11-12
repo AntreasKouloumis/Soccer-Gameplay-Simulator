@@ -1,19 +1,24 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Utilities;
 
-namespace Gameplay
+namespace Simulation
 {
     public class DefaultObjectSimulator : IObjectSimulator
     {
         private Simulation simulation;
-        
+
+        public event EventHandler<SimulationEventArgs> OnObjectsSimulated;
+        public event EventHandler<SimulatedObjectEventArgs> OnObjectSimulated;
+
         public void SimulateObjects(List<Visualizable> visualizables)
         {
             for (int i = 0; i < visualizables.Count; i++)
             {
-                SimulateObject(visualizables[i]);
+                if (i == visualizables.Count - 1)
+                    OnObjectSimulated += OnLastObjectSimulated;
                 
-                // on last object simulated event throw on objects simulated event
+                SimulateObject(visualizables[i]);
             }
         }
 
@@ -28,7 +33,13 @@ namespace Gameplay
             
             simulatedObject.transform.position = visualizable.PositionVector3;
             
-            // on object simulated event
+            OnObjectSimulated?.Invoke(this, new SimulatedObjectEventArgs(simulatedObject));
+        }
+
+        private void OnLastObjectSimulated(object sender, SimulatedObjectEventArgs e)
+        {
+            OnObjectSimulated -= OnLastObjectSimulated;
+            OnObjectsSimulated?.Invoke(this, new SimulationEventArgs(simulation));
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using Utilities;
 
-namespace Gameplay
+namespace Simulation
 {
     public class SimulatedObject
     {

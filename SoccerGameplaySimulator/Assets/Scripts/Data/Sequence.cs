@@ -7,20 +7,22 @@ namespace Data
     [Serializable]
     public class Sequence
     {
-        public List<Frame> Frames { get; private set; } = new List<Frame>();
+        private List<Frame> frames = new List<Frame>();
 
-        public int Count => Frames.Count;
-
-        public int FirstFrameCount => Frames[0].FrameCount;
-
-        public int LastFrameCount => Frames[^1].FrameCount;
+        public int Count => frames.Count;
         
+        public float InitialTimestampUTC => frames[0].TimestampUTC;
+        public float FinalTimestampUTC => frames[^1].TimestampUTC;
+
         public Sequence(IEnumerable<Frame> frames)
         {
-            Frames = frames.ToList();
+            this.frames = frames.ToList();
         }
 
+        public Frame GetFrameByIndex(int frameCount)
+            => frameCount >= 0 || frameCount < Count ? frames[frameCount] : null;
+
         public Frame GetFrameByCount(int frameCount)
-            => Frames.FirstOrDefault(frame => frame.FrameCount == frameCount);
+            => frames.FirstOrDefault(frame => frame.FrameCount == frameCount);
     }
 }
