@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
+using Utilities;
 
 namespace Data
 {
     [Serializable]
-    public class Ball : VisualObject
+    public class Ball : Visualizable
     {
-        public int Id;
         public int Timestamp;
         public int Speed;
         public int TeamSide;

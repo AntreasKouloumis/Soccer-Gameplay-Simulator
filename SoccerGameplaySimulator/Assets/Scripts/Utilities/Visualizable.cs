@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Data
+namespace Utilities
 {
     [Serializable]
-    public class VisualObject : SpatialObject
+    public class Visualizable : Locatable
     {
         public virtual PrimitiveType GetVisual() => PrimitiveType.Cube;
     }

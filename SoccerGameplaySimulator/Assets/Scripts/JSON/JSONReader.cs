@@ -16,7 +16,7 @@ public class JSONReader
         string[] lines = File.ReadAllLines(filePath);
         Sequence sequence = new Sequence(lines.Select(JsonUtility.FromJson<Frame>));
 
-        Debug.Log($"Data deserialized successfully! ({sequence.FrameCount} frames imported)");
+        Debug.Log($"Data deserialized successfully! ({sequence.Count} frames imported)");
         return sequence;
     }
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
+using Utilities;
 
 namespace Data
 {
     [Serializable]
-    public class Person : VisualObject
+    public class Person : Visualizable
     {
-        public int Id;
         public int Timestamp;
         public int Speed;
         public int TeamSide;

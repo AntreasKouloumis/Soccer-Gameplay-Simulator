@@ -1,10 +1,10 @@
-﻿using Data;
-using UnityEngine;
+﻿using System.Collections.Generic;
+using Utilities;
 
 namespace Gameplay
 {
     public interface IObjectSimulator
     {
-        public GameObject SimulateObject(VisualObject visualObject);
+        public void SimulateObjects(List<Visualizable> visualizables);
     }
 }

@@ -1,4 +1,6 @@
-﻿using Data;
+﻿using System.Collections.Generic;
+using Data;
+using Utilities;
 
 namespace Gameplay
 {
@@ -11,20 +13,22 @@ namespace Gameplay
             this.objectSimulator = objectSimulator;
         }
 
-        // function for spawning
-        public void InitializeFrameSimulation(Frame initialframe)
-        {
-            objectSimulator.SimulateObject(initialframe.Ball);
-            for (int i = 0; i < initialframe.Persons.Count; i++)
-            {
-                objectSimulator.SimulateObject(initialframe.Persons[i]);
-            }
-        }
-        
-        // function for moving
         public void SimulateFrame(Frame frame)
         {
+            List<Visualizable> visualizables = new List<Visualizable>();
+            visualizables.Add(frame.Ball);
+            visualizables.AddRange(frame.Persons);
 
+            // subscribe to on objects simulated event
+            
+            objectSimulator.SimulateObjects(visualizables);
+        }
+
+        private void OnFrameSimulated()
+        {
+            // unsubscribe from on objects simulated event
+            
+            // on frame simulated event
         }
     }
 }

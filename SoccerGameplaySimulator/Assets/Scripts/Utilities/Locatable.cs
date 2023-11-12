@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Data
+namespace Utilities
 {
     [Serializable]
-    public class SpatialObject
+    public class Locatable : Identifiable
     {
         public float[] Position;
         
