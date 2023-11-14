@@ -7,6 +7,11 @@ namespace Simulation
     {
         public List<SimulatedObject> simulatedObjects { get; set; } = new List<SimulatedObject>();
 
+        public Simulation()
+        {
+            
+        }
+        
         public Simulation(IEnumerable<SimulatedObject> simulatedObjects)
         {
             this.simulatedObjects = simulatedObjects.ToList();

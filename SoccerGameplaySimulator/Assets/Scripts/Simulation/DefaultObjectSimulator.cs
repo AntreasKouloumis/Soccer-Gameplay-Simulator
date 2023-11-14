@@ -1,15 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 using Utilities;
 
 namespace Simulation
 {
     public class DefaultObjectSimulator : IObjectSimulator
     {
-        private Simulation simulation;
+        private Transform simulationContainer;
+        
+        private Simulation simulation = new Simulation();
 
         public event EventHandler<SimulationEventArgs> OnObjectsSimulated;
         public event EventHandler<SimulatedObjectEventArgs> OnObjectSimulated;
+
+        public DefaultObjectSimulator(Transform simulationContainer)
+        {
+            this.simulationContainer = simulationContainer;
+        }
 
         public void SimulateObjects(List<Visualizable> visualizables)
         {
@@ -28,6 +36,7 @@ namespace Simulation
             if (simulatedObject == null)
             {
                 simulatedObject = new SimulatedObject(visualizable);
+                simulatedObject.transform.parent = simulationContainer;
                 simulation.simulatedObjects.Add(simulatedObject);
             }
             

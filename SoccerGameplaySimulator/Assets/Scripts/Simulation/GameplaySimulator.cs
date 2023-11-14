@@ -6,13 +6,22 @@ namespace Simulation
 {
     public class GameplaySimulator : MonoBehaviour
     {
-        [SerializeField, TextArea, Tooltip("Path of JSON file containing the gameplay sequence to simulate.")]
+        [Header("Dependencies"), SerializeField, TextArea, Tooltip("Path of JSON file containing the gameplay sequence to simulate.")]
         private string sequenceJSONFilePath;
+
+        [SerializeField, Tooltip("Container for all simulated objects.")]
+        private Transform simulationContainer;
+        
+        [Header("Properties"), SerializeField, Range(0, 2400), Tooltip("Speed at which to simulate the gameplay.")]
+        private float simulationSpeed = 1200;
+
+        [SerializeField, Tooltip("Whether to start the simulation on Awake.")]
+        private bool playOnAwake;
 
         private Sequence sequence;
 
         private FrameSimulator frameSimulator;
-        
+
         private int currentFrameIndex;
         private IEnumerator gameplaySimulation;
 
@@ -20,7 +29,8 @@ namespace Simulation
         {
             GetSequence();
             InitializeDependencies();
-            InitializeSimulation();
+            if (playOnAwake)
+                InitializeSimulation();
         }
 
         private void OnDestroy()
@@ -34,14 +44,23 @@ namespace Simulation
             sequence = JSONReader.ReadSequenceJSONFile(sequenceJSONFilePath);
         }
 
+        [ContextMenu("InitializeDependencies")]
         private void InitializeDependencies()
         {
-            frameSimulator = new FrameSimulator(new DefaultObjectSimulator());
+            if (!simulationContainer) simulationContainer = transform;
+            frameSimulator = new FrameSimulator(new DefaultObjectSimulator(simulationContainer));
             frameSimulator.OnFrameSimulated += OnFrameSimulated;
         }
 
-        private void InitializeSimulation()
+        [ContextMenu("InitializeSimulation")]
+        public void InitializeSimulation()
         {
+            if (sequence == null)
+                GetSequence();
+
+            if (!simulationContainer || frameSimulator == null)
+                InitializeDependencies();
+            
             currentFrameIndex = 0;
             if (gameplaySimulation != null)
                 StopCoroutine(gameplaySimulation);
@@ -54,6 +73,7 @@ namespace Simulation
             float startingTime = sequence.InitialTimestampUTC;
             float endingTime = sequence.FinalTimestampUTC;
             float elapsedTime = startingTime;
+            float intervalTime = 1f / sequence.FramesPerSecond;
             while (elapsedTime <= endingTime)
             {
                 Frame currentFrame = sequence.GetFrameByIndex(currentFrameIndex);
@@ -62,11 +82,12 @@ namespace Simulation
                     SimulateFrame(currentFrame);
                     currentFrameIndex++;
                 }
-                elapsedTime += Time.deltaTime;
-                yield return null;
+
+                yield return new WaitForSeconds(intervalTime / simulationSpeed);
+                elapsedTime += intervalTime;
             }
         }
-        
+
         private void SimulateFrame(Frame frame)
         {
             frameSimulator.SimulateFrame(frame);

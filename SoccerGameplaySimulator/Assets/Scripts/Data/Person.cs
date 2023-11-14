@@ -9,8 +9,8 @@ namespace Data
     {
         public int Timestamp;
         public int Speed;
-        public int TeamSide;
-        public int JerseyNumber;
+        public int TeamSide; // TODO: different materials based on team controlled by gameplay simulator preferably.
+        public int JerseyNumber; // TODO: add jersey numbers
         public AnimationContext AnimationContext;
         public PersonContext PersonContext;
         
