@@ -1,24 +1,33 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Simulation;
+using UnityEngine;
 
 namespace Data
 {
     [Serializable]
     public class Sequence
     {
-        private List<Frame> frames = new List<Frame>();
-        
+        public List<Frame> frames = new List<Frame>();
+
         public float FramesPerSecond { get; private set; }
-        
+
         public int Count => frames.Count;
-        
+
         public float InitialTimestampUTC => frames[0].TimestampUTC;
         public float FinalTimestampUTC => frames[^1].TimestampUTC;
 
         public Sequence(IEnumerable<Frame> frames)
         {
             this.frames = frames.ToList();
+            CalculateFramesPerSecond();
+        }
+
+        public Sequence(IEnumerable<Frame> frames, SimulationColorData simulationColorData)
+        {
+            this.frames = frames.ToList();
+            UpdateColors(simulationColorData);
             CalculateFramesPerSecond();
         }
 
@@ -30,9 +39,22 @@ namespace Data
                 float duration = frames[i].TimestampUTC - frames[i - 1].TimestampUTC;
                 frameDurations.Add(duration);
             }
-            
+
             float averageFrameDuration = frameDurations.Average();
             return FramesPerSecond = 1f / averageFrameDuration;
+        }
+
+        public void UpdateColors(SimulationColorData simulationColorData)
+        {
+            for (int i = 0; i < frames.Count; i++)
+            {
+                frames[i].Ball.BallColor = simulationColorData.ballColor;
+                for (int j = 0; j < frames[i].Persons.Length; j++)
+                {
+                    int teamID = frames[i].Persons[j].TeamSide;
+                    frames[i].Persons[j].TeamColor = simulationColorData.GetTeamColorByID(teamID);
+                }
+            }
         }
 
         public Frame GetFrameByIndex(int frameCount)

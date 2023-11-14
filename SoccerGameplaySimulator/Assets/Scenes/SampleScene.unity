@@ -377,6 +377,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f592806242ba4583be78124445d6369b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  simulationSpeed: 1200
-  simulationContainer: {fileID: 1172223107}
   sequenceJSONFilePath: Assets/Resources/Data/Applicant-test.idf
+  simulationContainer: {fileID: 1172223107}
+  simulationSpeed: 1200
+  simulationColorData:
+    teamColors:
+    - name: Referees
+      teamID: 0
+      teamColor: {r: 1, g: 1, b: 1, a: 1}
+    - name: Home Team
+      teamID: 1
+      teamColor: {r: 0, g: 0, b: 1, a: 1}
+    - name: Away Team
+      teamID: 2
+      teamColor: {r: 0, g: 1, b: 0, a: 1}
+    ballColor: {r: 1, g: 0, b: 0, a: 1}
+  materialPath: Materials/JerseyMaterial
+  playOnAwake: 0

@@ -12,8 +12,15 @@ namespace Simulation
         [SerializeField, Tooltip("Container for all simulated objects.")]
         private Transform simulationContainer;
         
+        // TODO: Scriptable object these properties.
         [Header("Properties"), SerializeField, Range(0, 2400), Tooltip("Speed at which to simulate the gameplay.")]
         private float simulationSpeed = 1200;
+        
+        [SerializeField, Tooltip("Team jersey and ball colors.")]
+        private SimulationColorData simulationColorData;
+        
+        [SerializeField, Tooltip("Team jersey material path.")]
+        private string materialPath;
 
         [SerializeField, Tooltip("Whether to start the simulation on Awake.")]
         private bool playOnAwake;
@@ -27,7 +34,7 @@ namespace Simulation
 
         private void Start()
         {
-            GetSequence();
+            GetGameplaySequence();
             InitializeDependencies();
             if (playOnAwake)
                 InitializeSimulation();
@@ -38,17 +45,18 @@ namespace Simulation
             frameSimulator.OnFrameSimulated -= OnFrameSimulated;
         }
 
-        [ContextMenu("GetSequence")]
-        private void GetSequence()
+        [ContextMenu("GetGameplaySequence")]
+        private void GetGameplaySequence()
         {
             sequence = JSONReader.ReadSequenceJSONFile(sequenceJSONFilePath);
+            sequence.UpdateColors(simulationColorData);
         }
 
         [ContextMenu("InitializeDependencies")]
         private void InitializeDependencies()
         {
             if (!simulationContainer) simulationContainer = transform;
-            frameSimulator = new FrameSimulator(new DefaultObjectSimulator(simulationContainer));
+            frameSimulator = new FrameSimulator(new DefaultObjectSimulator(simulationContainer, materialPath));
             frameSimulator.OnFrameSimulated += OnFrameSimulated;
         }
 
@@ -56,7 +64,7 @@ namespace Simulation
         public void InitializeSimulation()
         {
             if (sequence == null)
-                GetSequence();
+                GetGameplaySequence();
 
             if (!simulationContainer || frameSimulator == null)
                 InitializeDependencies();

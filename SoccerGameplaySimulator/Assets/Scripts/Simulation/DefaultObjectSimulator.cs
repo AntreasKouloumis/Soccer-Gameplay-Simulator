@@ -9,14 +9,17 @@ namespace Simulation
     {
         private Transform simulationContainer;
         
+        private string materialPath;
+        
         private Simulation simulation = new Simulation();
 
         public event EventHandler<SimulationEventArgs> OnObjectsSimulated;
         public event EventHandler<SimulatedObjectEventArgs> OnObjectSimulated;
 
-        public DefaultObjectSimulator(Transform simulationContainer)
+        public DefaultObjectSimulator(Transform simulationContainer, string materialPath)
         {
             this.simulationContainer = simulationContainer;
+            this.materialPath = materialPath;
         }
 
         public void SimulateObjects(List<Visualizable> visualizables)
@@ -35,7 +38,7 @@ namespace Simulation
             SimulatedObject simulatedObject = simulation.GetSimulatedObjectById(visualizable.Id);
             if (simulatedObject == null)
             {
-                simulatedObject = new SimulatedObject(visualizable);
+                simulatedObject = new SimulatedObject(visualizable, materialPath);
                 simulatedObject.transform.parent = simulationContainer;
                 simulation.simulatedObjects.Add(simulatedObject);
             }
