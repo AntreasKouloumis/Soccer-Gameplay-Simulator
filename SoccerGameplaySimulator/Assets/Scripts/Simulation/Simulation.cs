@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Simulation
 {
+    [Serializable]
     public class Simulation
     {
         public List<SimulatedObject> simulatedObjects { get; set; } = new List<SimulatedObject>();
@@ -19,5 +21,15 @@ namespace Simulation
 
         public SimulatedObject GetSimulatedObjectById(int id)
             => simulatedObjects.FirstOrDefault(simulatedObject => simulatedObject.Id == id);
+
+        public void Clear()
+        {
+            for (int i = 0; i < simulatedObjects.Count; i++)
+            {
+                UnityEngine.Object.Destroy(simulatedObjects[i].GameObject);
+                simulatedObjects[i] = null;
+            }
+            simulatedObjects.Clear();
+        }
     }
 }

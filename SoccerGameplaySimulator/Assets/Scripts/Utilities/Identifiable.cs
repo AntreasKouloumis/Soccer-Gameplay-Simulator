@@ -1,9 +1,12 @@
-﻿namespace Utilities
+﻿using System;
+
+namespace Utilities
 {
+    [Serializable]
     public class Identifiable
     {
         public int Id;
         
-        public virtual string GetName() => $"Identifiable";
+        public virtual string Name => $"Identifiable";
     }
 }

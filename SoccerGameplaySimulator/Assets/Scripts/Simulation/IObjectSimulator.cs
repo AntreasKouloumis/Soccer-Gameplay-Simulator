@@ -10,5 +10,9 @@ namespace Simulation
         event EventHandler<SimulatedObjectEventArgs> OnObjectSimulated;
         
         public void SimulateObjects(List<Visualizable> visualizables);
+
+        public void SimulateObject(Visualizable visualizable);
+        
+        public void ClearSimulation();
     }
 }

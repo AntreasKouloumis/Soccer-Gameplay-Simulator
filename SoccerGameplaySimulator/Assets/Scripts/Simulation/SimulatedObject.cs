@@ -5,6 +5,7 @@ using Utilities;
 
 namespace Simulation
 {
+    [Serializable]
     public class SimulatedObject
     {
         public GameObject GameObject { get; private set; }
@@ -13,38 +14,36 @@ namespace Simulation
 
         public int Id => Visualizable.Id;
 
-        public Transform transform => GameObject.transform;
+        public Transform Transform => GameObject.transform;
 
-        public SimulatedObject(Visualizable visualizable, string materialPath)
+        public SimulatedObject(Visualizable visualizable)
         {
-            GameObject = GameObject.CreatePrimitive(visualizable.GetVisual());
             Visualizable = visualizable;
-            GameObject.name = Visualizable.GetName();
+            GameObject = GameObject.CreatePrimitive(Visualizable.PrimitiveType);
+            GameObject.name = Visualizable.Name;
 
-            InitializeMaterial(materialPath);
+            InitializeMaterial();
             InitializeTextMesh();
         }
 
-        private void InitializeMaterial(string materialPath)
+        private void InitializeMaterial()
         {
             Renderer renderer = GameObject.GetComponent<Renderer>();
-            renderer.material = Resources.Load<Material>(materialPath);
-            renderer.material.color = Visualizable.GetColor();
+            renderer.material.color = Visualizable.Color;
         }
 
         private void InitializeTextMesh()
         {
-            if (Visualizable.GetDecal() == string.Empty) return;
+            if (Visualizable.Decal == string.Empty) return;
             
-            GameObject decalObject = new GameObject($"Decal: {Visualizable.GetDecal()}");
+            GameObject decalObject = new GameObject($"Decal: {Visualizable.Decal}");
             TextMeshPro textMeshPro = decalObject.AddComponent<TextMeshPro>();
-            textMeshPro.transform.parent = GameObject.transform;
-            textMeshPro.text = Visualizable.GetDecal();
+            textMeshPro.transform.SetParent(GameObject.transform);
+            textMeshPro.text = Visualizable.Decal;
             
-            // TODO: Struct these properties.
-            textMeshPro.transform.position = GameObject.transform.position + new Vector3(0, 1.5f, 0);
-            textMeshPro.fontSize = 10;
+            textMeshPro.transform.position = new Vector3(0, 1.5f, 0);
             textMeshPro.alignment = TextAlignmentOptions.Center;
+            textMeshPro.fontSize = 10;
         }
     }
 }

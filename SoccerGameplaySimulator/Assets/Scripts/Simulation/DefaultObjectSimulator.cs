@@ -9,17 +9,14 @@ namespace Simulation
     {
         private Transform simulationContainer;
         
-        private string materialPath;
-        
         private Simulation simulation = new Simulation();
 
         public event EventHandler<SimulationEventArgs> OnObjectsSimulated;
         public event EventHandler<SimulatedObjectEventArgs> OnObjectSimulated;
 
-        public DefaultObjectSimulator(Transform simulationContainer, string materialPath)
+        public DefaultObjectSimulator(Transform simulationContainer)
         {
             this.simulationContainer = simulationContainer;
-            this.materialPath = materialPath;
         }
 
         public void SimulateObjects(List<Visualizable> visualizables)
@@ -33,17 +30,17 @@ namespace Simulation
             }
         }
 
-        private void SimulateObject(Visualizable visualizable)
+        public void SimulateObject(Visualizable visualizable)
         {
             SimulatedObject simulatedObject = simulation.GetSimulatedObjectById(visualizable.Id);
             if (simulatedObject == null)
             {
-                simulatedObject = new SimulatedObject(visualizable, materialPath);
-                simulatedObject.transform.parent = simulationContainer;
+                simulatedObject = new SimulatedObject(visualizable);
+                simulatedObject.Transform.parent = simulationContainer;
                 simulation.simulatedObjects.Add(simulatedObject);
             }
             
-            simulatedObject.transform.position = visualizable.PositionVector3;
+            simulatedObject.Transform.position = visualizable.PositionVector3;
             
             OnObjectSimulated?.Invoke(this, new SimulatedObjectEventArgs(simulatedObject));
         }
@@ -52,6 +49,11 @@ namespace Simulation
         {
             OnObjectSimulated -= OnLastObjectSimulated;
             OnObjectsSimulated?.Invoke(this, new SimulationEventArgs(simulation));
+        }
+
+        public void ClearSimulation()
+        {
+            simulation.Clear();
         }
     }
 }

@@ -12,12 +12,11 @@ namespace Data
         public int TeamSide;
         public int JerseyNumber;
         public TrackableBallContext TrackableBallContext;
-        public Color BallColor = Color.red;
         
-        public override string GetName() => $"Ball";
+        public override string Name => $"Ball";
         
-        public override PrimitiveType GetVisual() => PrimitiveType.Sphere;
+        public override PrimitiveType PrimitiveType => PrimitiveType.Sphere;
         
-        public override Color GetColor() => BallColor;
+        public override Color Color { get => color; set => color = value; }
     }
 }

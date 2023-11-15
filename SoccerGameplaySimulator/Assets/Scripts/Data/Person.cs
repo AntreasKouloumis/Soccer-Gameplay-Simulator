@@ -15,14 +15,13 @@ namespace Data
         public AnimationContext AnimationContext;
         public PersonContext PersonContext;
         public PersonRole PersonRole => TeamSide == 0 ? PersonRole.Referee : PersonRole.Player;
-        public Color TeamColor = Color.white;
         
-        public override string GetName() => $"{PersonRole}: {JerseyNumber}";
+        public override string Name => $"{PersonRole}: {JerseyNumber}";
         
-        public override PrimitiveType GetVisual() => PrimitiveType.Capsule;
+        public override PrimitiveType PrimitiveType => PrimitiveType.Capsule;
         
-        public override Color GetColor() => TeamColor;
+        public override Color Color { get => color; set => color = value; }
         
-        public override string GetDecal() => JerseyNumber.ToString();
+        public override string Decal => JerseyNumber.ToString();
     }
 }

@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Simulation;
-using UnityEngine;
 
 namespace Data
 {
@@ -46,13 +45,15 @@ namespace Data
 
         public void UpdateColors(SimulationColorData simulationColorData)
         {
+            if (simulationColorData == null)
+                return;
             for (int i = 0; i < frames.Count; i++)
             {
-                frames[i].Ball.BallColor = simulationColorData.ballColor;
+                frames[i].Ball.Color = simulationColorData.ballColor;
                 for (int j = 0; j < frames[i].Persons.Length; j++)
                 {
                     int teamID = frames[i].Persons[j].TeamSide;
-                    frames[i].Persons[j].TeamColor = simulationColorData.GetTeamColorByID(teamID);
+                    frames[i].Persons[j].Color = simulationColorData.GetTeamColorByID(teamID);
                 }
             }
         }
@@ -62,5 +63,11 @@ namespace Data
 
         public Frame GetFrameByCount(int frameCount)
             => frames.FirstOrDefault(frame => frame.FrameCount == frameCount);
+        
+        public Frame GetFramePreTimestampUTC(float timestampUTC)
+            => frames.LastOrDefault(frame => frame.TimestampUTC <= timestampUTC);
+        
+        public Frame GetFramePostTimestampUTC(float timestampUTC)
+            => frames.FirstOrDefault(frame => frame.TimestampUTC >= timestampUTC);
     }
 }

@@ -7,13 +7,19 @@ namespace Utilities
     [Serializable]
     public class Visualizable : Locatable
     {
-        private Random random = new Random();
-            
-        public virtual PrimitiveType GetVisual() => PrimitiveType.Cube;
+        public virtual PrimitiveType PrimitiveType => PrimitiveType.Cube;
 
-        public virtual Color GetColor() => 
-            new Color(random.Next(256), random.Next(256), random.Next(256));
-        
-        public virtual string GetDecal() => string.Empty;
+        protected Random random = new Random();
+
+        protected Color color = Color.white;
+
+        public virtual Color Color { get => GenerateRandomColor(); set => color = value; }
+
+        public virtual string Decal => string.Empty;
+
+        private Color GenerateRandomColor() => new Color(
+            random.Next(256),
+            random.Next(256),
+            random.Next(256));
     }
 }

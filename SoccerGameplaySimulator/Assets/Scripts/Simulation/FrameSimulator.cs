@@ -35,5 +35,10 @@ namespace Simulation
             objectSimulator.OnObjectsSimulated -= onObjectsSimulated;
             OnFrameSimulated?.Invoke(this, new FrameEventArgs(frame));
         }
+        
+        public void ClearSimulation()
+        {
+            objectSimulator.ClearSimulation();
+        }
     }
 }
