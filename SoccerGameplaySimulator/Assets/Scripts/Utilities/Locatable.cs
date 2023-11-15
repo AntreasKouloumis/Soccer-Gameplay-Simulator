@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Utilities
 {
+    /// <summary>
+    /// Object that can be located with a physical point in the world.
+    /// </summary>
     [Serializable]
     public class Locatable : Identifiable
     {

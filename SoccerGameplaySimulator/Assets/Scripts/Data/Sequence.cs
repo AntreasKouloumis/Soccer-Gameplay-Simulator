@@ -5,6 +5,9 @@ using Simulation;
 
 namespace Data
 {
+    /// <summary>
+    /// Sequence of frames of soccer data.
+    /// </summary>
     [Serializable]
     public class Sequence
     {

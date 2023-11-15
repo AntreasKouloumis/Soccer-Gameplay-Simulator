@@ -4,6 +4,9 @@ using Utilities;
 
 namespace Data
 {
+    /// <summary>
+    /// Ball data during a soccer game.
+    /// </summary>
     [Serializable]
     public class Ball : Visualizable
     {

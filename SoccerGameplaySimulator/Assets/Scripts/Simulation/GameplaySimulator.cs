@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Simulation
 {
+    /// <summary>
+    /// Simulator of the soccer gameplay.
+    /// </summary>
     public class GameplaySimulator : MonoBehaviour
     {
         [Header("Dependencies"), SerializeField, TextArea,
@@ -57,7 +60,7 @@ namespace Simulation
             frameSimulator = new FrameSimulator(new DefaultObjectSimulator(simulationContainer));
             frameSimulator.OnFrameSimulated += OnFrameSimulated;
         }
-
+        
         private bool ValidateDependencies()
         {
             if (sequence == null)
@@ -123,6 +126,10 @@ namespace Simulation
             StartCoroutine(gameplaySimulation);
         }
 
+        /// <summary>
+        /// Coroutine that simulates each frame of the sequence in chronological order.
+        /// </summary>
+        /// <returns></returns>
         private IEnumerator SimulateGameplay()
         {
             float intervalTime = 1f / sequence.FramesPerSecond;
@@ -137,6 +144,10 @@ namespace Simulation
             ClearSimulation();
         }
 
+        /// <summary>
+        /// Coroutine that simulates each frame of the sequence in inverse chronological order.
+        /// </summary>
+        /// <returns></returns>
         private IEnumerator SimulateGameplayInverse()
         {
             float intervalTime = 1f / sequence.FramesPerSecond;
@@ -182,7 +193,9 @@ namespace Simulation
         public void Skip5SecondsBackward() => SkipCurrentTime(-5);
 
         public void SkipCurrentTime(float skipAmount)
-            => currentTime = Mathf.Clamp(currentTime + skipAmount * simulationSpeed, sequence.InitialTimestampUTC,
+            => currentTime = Mathf.Clamp(
+                currentTime + skipAmount * simulationSpeed, 
+                sequence.InitialTimestampUTC,
                 sequence.FinalTimestampUTC);
 
         [ContextMenu("DoubleSimulationSpeed")]
@@ -195,8 +208,14 @@ namespace Simulation
         public void HalfSimulationSpeed() => MultiplySimulationSpeed(0.5f);
 
         public void MultiplySimulationSpeed(float multipleAmount)
-            => simulationSpeed = Mathf.Clamp(simulationSpeed * multipleAmount, minSpeed, maxSpeed);
+            => simulationSpeed = Mathf.Clamp(
+                simulationSpeed * multipleAmount, 
+                minSpeed, 
+                maxSpeed);
         
+        /// <summary>
+        /// Clears simulated objects after the simulation has concluded.
+        /// </summary>
         private void ClearSimulation()
         {
             frameSimulator.ClearSimulation();

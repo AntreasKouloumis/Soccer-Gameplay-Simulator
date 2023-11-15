@@ -5,6 +5,9 @@ using Utilities;
 
 namespace Data
 {
+    /// <summary>
+    /// Person whose data is tracked during soccer game.
+    /// </summary>
     [Serializable]
     public class Person : Visualizable
     {

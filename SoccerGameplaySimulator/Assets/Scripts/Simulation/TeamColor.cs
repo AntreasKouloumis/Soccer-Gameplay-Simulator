@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Simulation
 {
+    /// <summary>
+    /// Jersey color data associated to a team.
+    /// </summary>
     [Serializable]
     public struct TeamColor
     {

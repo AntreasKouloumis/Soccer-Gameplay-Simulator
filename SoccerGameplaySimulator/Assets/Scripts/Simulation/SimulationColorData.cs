@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Simulation
 {
+    /// <summary>
+    /// Scriptable object containing the color data of the simulation.
+    /// </summary>
     [CreateAssetMenu(fileName = "SimulationColorData", menuName = "Custom/SimulationColorData", order = 1)]
     public class SimulationColorData : ScriptableObject
     {

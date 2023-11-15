@@ -2,6 +2,9 @@
 
 namespace Data
 {
+    /// <summary>
+    /// Frame of soccer data.
+    /// </summary>
     [Serializable]
     public class Frame
     {

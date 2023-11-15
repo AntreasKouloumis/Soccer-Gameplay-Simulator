@@ -4,6 +4,9 @@ using Random = System.Random;
 
 namespace Utilities
 {
+    /// <summary>
+    /// Object that can be visualized with a primitive shape.
+    /// </summary>
     [Serializable]
     public class Visualizable : Locatable
     {

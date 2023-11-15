@@ -5,6 +5,9 @@ using Utilities;
 
 namespace Simulation
 {
+    /// <summary>
+    /// Default implementation of an object simulator using simulated objects.
+    /// </summary>
     public class DefaultObjectSimulator : IObjectSimulator
     {
         private Transform simulationContainer;
