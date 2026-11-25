@@ -1,0 +1,4 @@
+# Shaders here come from the TextMesh Pro package, not my code: keep them out of the language stats
+*.shader linguist-vendored
+*.cginc linguist-vendored
+*.hlsl linguist-vendored
